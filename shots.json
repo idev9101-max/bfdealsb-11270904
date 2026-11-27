@@ -1,6 +1,6 @@
 [
-  { "file": "1-board.jpg", "path": "#/", "viewport": { "width": 1280, "height": 1000 } },
-  { "file": "2-filtered.jpg", "path": "#/", "viewport": { "width": 1280, "height": 1000 }, "state": "search=pixel, category=Phones, minimum cut=20%, sort=Most dollars saved" },
+  { "file": "1-cover.jpg", "path": "#/", "viewport": { "width": 1280, "height": 1200 } },
+  { "file": "2-filters.jpg", "path": "#/", "viewport": { "width": 1280, "height": 1200 }, "state": "search=Pixel, category=Phones, store=Amazon, minimum cut=20%, sort=Most dollars saved" },
   { "file": "3-detail.jpg", "path": "#/deal/d26", "viewport": { "width": 1280, "height": 1000 } },
-  { "file": "4-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+  { "file": "4-mobile.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 }, "scale": 1.25 }
 ]
