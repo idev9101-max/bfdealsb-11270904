@@ -5,6 +5,8 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const sourceDir = fileURLToPath(new URL('.', import.meta.url));
 const destination = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const dossierPath = join(destination, 'dossier.json');
+const screenshotSource = join(sourceDir, 'screenshots');
 const dossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -17,10 +19,10 @@ cpSync(join(sourceDir, 'app'), join(destination, 'app'), { recursive: true });
 
 const shotsDir = join(destination, 'screenshots');
 mkdirSync(shotsDir, { recursive: true });
-if (existsSync(join(sourceDir, 'screenshots'))) {
-  cpSync(join(sourceDir, 'screenshots'), shotsDir, { recursive: true });
+if (existsSync(screenshotSource)) {
+  cpSync(screenshotSource, shotsDir, { recursive: true });
 }
 
 const dossier = buildDossier(destination, dossierCaps);
-writeFileSync(join(destination, 'dossier.json'), dossier);
-console.log(`Handoff ready in ${destination}: ${join(destination, 'dossier.json')} (${dossier.byteLength} bytes)`);
+writeFileSync(dossierPath, dossier);
+console.log(`Handoff ready in ${destination}: ${dossierPath} (${dossier.byteLength} bytes)`);
