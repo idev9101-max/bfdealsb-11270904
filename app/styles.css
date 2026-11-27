@@ -228,8 +228,14 @@ a { color: inherit; }
   transform: translateY(-2px); border-color: var(--line-hot);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
 }
-.card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-top-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .record-id { font: 800 9px/1 ui-monospace, monospace; letter-spacing: 0.1em; color: #8c7d6e; }
+.top-flag {
+  padding: 3px 6px; border: 1px solid #7e3d26; border-radius: 3px;
+  background: rgba(255, 91, 55, 0.12); color: #ffa17b;
+  font: 800 8px/1 ui-monospace, monospace; letter-spacing: 0.08em; white-space: nowrap;
+}
 .record-id i { font-style: normal; color: #5f5145; }
 .icon-box {
   width: 30px; height: 30px; display: grid; place-items: center; border-radius: 5px;

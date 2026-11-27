@@ -126,7 +126,7 @@ export function cardHTML(deal, index) {
   const checked = timeParts(deal.checkedAt);
   return `<article class="deal-card" data-open="${esc(deal.id)}" tabindex="0" role="button" aria-label="Open full record for ${esc(deal.product)}">
     <div class="card-top">
-      <span class="record-id">${String(index + 1).padStart(2, '0')} <i>/</i> ${deal.id.toUpperCase()}</span>
+      <div class="card-top-left"><span class="record-id">${String(index + 1).padStart(2, '0')} <i>/</i> ${deal.id.toUpperCase()}</span>${index < 3 ? '<span class="top-flag">TOP SIGNAL</span>' : ''}</div>
       <span class="icon-box">${categoryIcon(deal.category)}</span>
     </div>
     <div class="badge-row"><strong class="cut-badge">−${deal.discountPct}%</strong><span>off usual price</span></div>
