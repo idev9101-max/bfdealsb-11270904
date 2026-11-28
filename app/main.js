@@ -113,6 +113,11 @@ fields.search.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('click', (event) => {
+  const featured = event.target.closest('.leaderboard tr[data-open], .spotlight[data-open]');
+  if (featured && !event.target.closest('a')) {
+    location.hash = `#/deal/${featured.dataset.open}`;
+    return;
+  }
   const categoryButton = event.target.closest('[data-category]');
   if (categoryButton) {
     const value = categoryButton.dataset.category;
@@ -162,7 +167,22 @@ grid.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (modalHost.hidden) return;
+  if (event.key === '/' && modalHost.hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+    event.preventDefault();
+    fields.search.focus();
+    fields.search.select();
+    return;
+  }
+  if (modalHost.hidden) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      const featured = event.target.closest('.leaderboard tr[data-open], .spotlight[data-open]');
+      if (featured) {
+        event.preventDefault();
+        location.hash = `#/deal/${featured.dataset.open}`;
+      }
+    }
+    return;
+  }
   if (event.key === 'Escape') {
     event.preventDefault();
     location.hash = '#/';

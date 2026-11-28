@@ -1,11 +1,12 @@
 import { deals } from './data.js';
-import { savingOf } from './scoring.js';
+import { savingOf, scoreOf } from './scoring.js';
 
 export const categories = [...new Set(deals.map((deal) => deal.category))].sort();
 export const stores = [...new Set(deals.map((deal) => deal.store))].sort();
 
 export const SORTS = [
   { id: 'cut', label: 'Deepest cut' },
+  { id: 'score', label: 'Signal score' },
   { id: 'save', label: 'Most dollars saved' },
   { id: 'priceAsc', label: 'Lowest price' },
   { id: 'priceDesc', label: 'Highest price' },
@@ -21,6 +22,7 @@ const byId = (a, b) => a.id.localeCompare(b.id);
 
 const comparators = {
   cut: (a, b) => b.discountPct - a.discountPct || savingOf(b) - savingOf(a) || byId(a, b),
+  score: (a, b) => scoreOf(b) - scoreOf(a) || b.discountPct - a.discountPct || byId(a, b),
   save: (a, b) => savingOf(b) - savingOf(a) || b.discountPct - a.discountPct || byId(a, b),
   priceAsc: (a, b) => a.salePrice - b.salePrice || byId(a, b),
   priceDesc: (a, b) => b.salePrice - a.salePrice || byId(a, b),

@@ -4,6 +4,21 @@ export const savingOf = (deal) => deal.usualPrice - deal.salePrice;
 
 export const scoreOf = (deal) => deal.discountPct + Math.min(savingOf(deal) / 25, 30);
 
+export const computedDropOf = (deal) => Math.round((1 - deal.salePrice / deal.usualPrice) * 1000) / 10;
+
+export function breakdownOf(deal) {
+  const cutPoints = deal.discountPct;
+  const rawSavePoints = savingOf(deal) / 25;
+  const savePoints = Math.round(Math.min(rawSavePoints, 30) * 10) / 10;
+  return {
+    cutPoints,
+    savePoints,
+    capped: rawSavePoints > 30,
+    total: Math.round(scoreOf(deal)),
+    formula: `1 − (${usd(deal.salePrice)} ÷ ${usd(deal.usualPrice)}) = ${computedDropOf(deal)}%`,
+  };
+}
+
 export const verdictStyles = {
   exceptional: { label: 'Exceptional', note: 'Deep cut with meaningful dollars saved' },
   strong: { label: 'Strong', note: 'Clear reduction against the checked usual price' },
